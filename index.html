@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserva Tu Mesa</title>
+    <style>
+        body {
+            font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #121214;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            color: #ffffff;
+        }
+        header {
+            background-color: #1e1e24;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #2a2a32;
+        }
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+        }
+        .botones-acceso button {
+            background-color: #1e1e24;
+            color: #a1a1aa;
+            border: 1px solid #3f3f46;
+            padding: 10px 18px;
+            margin-left: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+        .botones-acceso button.seccion-activa {
+            background-color: #ff5a36;
+            color: white;
+            border-color: #ff5a36;
+        }
+        
+        /* CONTENEDOR DE LA APP */
+        .zona-centrada {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            box-sizing: border-box;
+        }
+
+        /* DISEÑO COMPACTO SÓLO PARA EL LOGIN */
+        .contenedor-principal {
+            width: 100%;
+            max-width: 420px;
+            background-color: #1e1e24;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0px 15px 35px rgba(0,0,0,0.5);
+            text-align: center;
+            border: 1px solid #2a2a32;
+            box-sizing: border-box;
+        }
+
+        /* DISEÑO PANORÁMICO PARA LOS PANELES INTERIORES */
+        .pantalla-interior {
+            width: 100%;
+            max-width: 1280px;
+            background-color: #1e1e24;
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #2a2a32;
+            box-shadow: 0px 15px 35px rgba(0,0,0,0.5);
+            box-sizing: border-box;
+            align-self: flex-start;
+        }
+
+        .icono-app {
+            width: 65px;
+            height: 65px;
+            background-color: #2a2a32;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 20px auto;
+            font-size: 28px;
+            border: 1px solid #3f3f46;
+        }
+        .titulo-formulario {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ff5a36;
+            margin: 0 0 8px 0;
+            letter-spacing: 0.5px;
+        }
+        .subtitulo-formulario {
+            font-size: 14px;
+            color: #a1a1aa;
+            margin: 0 0 25px 0;
+            line-height: 1.4;
+        }
+        .selector-pestaña {
+            background-color: #121214;
+            padding: 5px;
+            border-radius: 12px;
+            display: flex;
+            margin-bottom: 25px;
+            border: 1px solid #2a2a32;
+        }
+        .selector-pestaña button {
+            flex: 1;
+            background: none;
+            border: none;
+            color: #71717a;
+            padding: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+        .selector-pestaña button.activa {
+            background-color: #ffffff;
+            color: #121214;
+        }
+        .formulario {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+        .grupo-input {
+            margin-bottom: 18px;
+        }
+        .oculto {
+            display: none !important;
+        }
+        label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #a1a1aa;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .input-icono {
+            position: relative;
+            margin-top: 6px;
+        }
+        .input-icono span {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #71717a;
+            font-size: 16px;
+        }
+        input, select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 14px 14px 14px 42px;
+            background-color: #121214;
+            border: 1px solid #2a2a32;
+            border-radius: 10px;
+            color: white;
+            font-size: 15px;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #ff5a36;
+        }
+        .btn-enviar {
+            background-color: #ff5a36;
+            color: white;
+            border: none;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.2s;
+        }
+        .btn-enviar:hover {
+            background-color: #e04825;
+        }
+
+        .texto-error {
+            color: #ef4444;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 12px;
+            text-align: center;
+            display: none;
+        }
+
+        /* BARRA DE NAVEGACIÓN DE PESTAÑAS */
+        .barra-pestañas-app {
+            display: flex;
+            background-color: #121214;
+            padding: 6px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border: 1px solid #2a2a32;
+            gap: 5px;
+        }
+        .barra-pestañas-app button {
+            flex: 1;
+            background: none;
+            border: none;
+            color: #a1a1aa;
+            padding: 12px 15px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+        .barra-pestañas-app button:hover {
+            color: #ffffff;
+            background-color: #1e1e24;
+        }
+        .barra-pestañas-app button.activa {
+            background-color: #2a2a32;
+            color: white;
+            border: 1px solid #3f3f46;
+        }
+        .barra-pestañas-app button.btn-mas-central {
+            font-weight: 700;
+        }
+        .barra-pestañas-app button.btn-mas-central.activa {
+            background-color: #ff5a36;
+            color: white;
+            box-shadow: 0 4px 12px rgba(255, 90, 54, 0.3);
+            border: none;
+        }
+
+        .seccion-reservas-panel {
+            text-align: left;
+            margin-top: 15px;
+            margin-bottom: 25px;
+        }
+        .titulo-seccion-reservas {
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #2a2a32;
+            padding-bottom: 8px;
+        }
+        .tarjeta-info {
+            background-color: #121214;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #2a2a32;
+            margin-top: 20px;
+            text-align: left;
+        }
+        .reserva-vacia {
+            color: #a1a1aa;
+            font-style: italic;
+            font-size: 14px;
+            background-color: #121214;
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px dashed #3f3f46;
+            text-align: center;
+        }
+
+        /* DISEÑO DE RESERVA SIMPLE EN LISTA */
+        .tarjeta-reserva-activa {
+            background: linear-gradient(135deg, #1e1e24 0%, #15151a 100%);
+            border: 1px solid #2a2a32;
+            border-left: 4px solid #10b981;
+            padding: 16px 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+        .reserva-fila-visible {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .info-reserva-detalles h4 {
+            margin: 0 0 5px 0;
+            font-size: 16px;
+            color: #ffffff;
+        }
+        .info-reserva-detalles p {
+            margin: 0;
+            font-size: 13px;
+            color: #a1a1aa;
+        }
+        .lado-derecho-tarjeta {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .badge-reserva {
+            background-color: #2a2a32;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #10b981;
+            border: 1px solid #3f3f46;
+        }
+        .btn-abrir-detalles {
+            background-color: #ff5a36;
+            color: white;
+            border: none;
+            padding: 7px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-abrir-detalles:hover {
+            background-color: #e04825;
+        }
+
+        /* NUEVA INTERFAZ COMPLETA DE DETALLES INDEPENDIENTE */
+        .pagina-completa-detalles {
+            text-align: left;
+            background-color: #1e1e24;
+        }
+        .btn-volver-atras-detalles {
+            background-color: #2a2a32;
+            color: white;
+            border: 1px solid #3f3f46;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            transition: all 0.2s;
+        }
+        .btn-volver-atras-detalles:hover {
+            background-color: #3f3f46;
+        }
+        .mapa-estatico-detalles {
+            width: 100%;
+            height: 350px;
+            background-color: #121214;
+            border-radius: 12px;
+            border: 1px solid #2a2a32;
+            margin-bottom: 12px;
+        }
+        .texto-direccion-exacta {
+            font-size: 14px;
+            color: #a1a1aa;
+            margin: 0 0 20px 0;
+        }
+        .texto-direccion-exacta b {
+            color: #ffffff;
+        }
+        .descripcion-reserva-resumen {
+            background-color: #121214;
+            border-left: 4px solid #ff5a36;
+            padding: 15px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 500;
+            color: #ffffff;
+            margin-bottom: 25px;
+        }
+        .footer-bloque-detalles {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 20px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #2a2a32;
+            padding-bottom: 20px;
+        }
+        .seccion-confirmacion-aviso {
+            max-width: 65%;
+        }
+        .seccion-confirmacion-aviso h5 {
+            margin: 0 0 6px 0;
+            font-size: 14px;
+            color: #10b981;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .seccion-confirmacion-aviso p {
+            margin: 0;
+            font-size: 13px;
+            color: #a1a1aa;
+            line-height: 1.4;
+        }
+        .btn-anular-cita-accion {
+            background-color: transparent;
+            color: #ef4444;
+            border: 1px solid #ef4444;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-anular-cita-accion:hover {
+            background-color: #ef4444;
+            color: white;
+        }
+        .enlace-web-establecimiento {
+            font-size: 13px;
+            color: #71717a;
+            margin: 0;
+        }
+        .enlace-web-establecimiento a {
+            color: #ff5a36;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* PANTALLA FLOTANTE / MODAL DE CONFIRMACIÓN DE ANULACIÓN NATIVA */
+        .modal-anular-pantalla {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(18, 18, 20, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+        .modal-anular-contenido {
+            background-color: #1e1e24;
+            border: 1px solid #2a2a32;
+            border-top: 4px solid #ef4444;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0px 20px 40px rgba(0,0,0,0.6);
+        }
+        .modal-anular-contenido h3 {
+            margin: 0 0 10px 0;
+            color: #ffffff;
+            font-size: 20px;
+        }
+        .modal-anular-contenido p {
+            color: #a1a1aa;
+            font-size: 14px;
+            line-height: 1.5;
+            margin: 0 0 25px 0;
+        }
+        .modal-botones-flex {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+        .btn-modal-cancelar {
+            background-color: #2a2a32;
+            color: white;
+            border: 1px solid #3f3f46;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-modal-confirmar {
+            background-color: #ef4444;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-modal-confirmar:hover {
+            background-color: #dc2626;
+        }
+
+        /* CONTENEDOR DE PASOS RESERVAS */
+        .contenedor-pasos {
+            text-align: left;
+            background-color: #121214;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid #2a2a32;
+        }
+        .indicador-pasos {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #71717a;
+        }
+        .indicador-pasos .paso-nodo {
+            padding-bottom: 5px;
+            border-bottom: 2px solid #2a2a32;
+            flex: 1;
+            text-align: center;
+        }
+        .indicador-pasos .paso-nodo.activo {
+            color: #ff5a36;
+            border-color: #ff5a36;
+        }
+        
+        .mapa-simulado {
+            width: 100%;
+            height: 250px;
+            background-color: #1c1c24;
+            border-radius: 10px;
+            border: 1px solid #2a2a32;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+        .mapa-general-grande {
+            height: 450px;
+        }
+        .botones-flujo {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+            gap: 10px;
+        }
+        .btn-flujo-atras {
+            background-color: #2a2a32;
+            color: white;
+            border: 1px solid #3f3f46;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .btn-flujo-siguiente {
+            background-color: #ff5a36;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            flex: 1;
+        }
+
+        .layout-restaurante {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        @media (max-width: 768px) {
+            .layout-restaurante { grid-template-columns: 1fr; }
+            .pantalla-interior { padding: 20px; }
+            .bloque-perfil { flex-direction: column; text-align: center; }
+        }
+        .input-calendario-admin {
+            background-color: #121214;
+            color: white;
+            border: 1px solid #2a2a32;
+            padding: 12px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 15px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        /* DISEÑO DE LAS TARJETAS DE CUENTA / MI PERFIL */
+        .bloque-perfil {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            background-color: #121214;
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #2a2a32;
+            text-align: left;
+            margin-bottom: 25px;
+        }
+        .avatar-perfil-svg {
+            width: 100px;
+            height: 100px;
+            background-color: #1e1e24;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 2px solid #ff5a36;
+            padding: 10px;
+            box-sizing: border-box;
+            flex-shrink: 0;
+        }
+        .avatar-perfil-svg svg {
+            width: 100%;
+            height: 100%;
+            fill: none;
+            stroke: #ffffff;
+            stroke-width: 2;
+            stroke-linecap: round;
+        }
+        .detalles-usuario-perfil h3 {
+            margin: 0 0 8px 0;
+            font-size: 24px;
+            color: #ffffff;
+        }
+        .detalles-usuario-perfil p {
+            margin: 6px 0;
+            font-size: 14px;
+            color: #a1a1aa;
+        }
+        .detalles-usuario-perfil span.resaltado-perfil {
+            color: #ff5a36;
+            font-weight: 600;
+        }
+
+        /* BOTÓN DE CIERRE DE SESIÓN INTEGRADO */
+        .btn-logout-interno {
+            background-color: #2a2a32;
+            color: #ef4444;
+            border: 1px solid #ef4444;
+            padding: 14px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 15px;
+            font-family: inherit;
+            width: 100%;
+            max-width: 200px;
+            transition: all 0.2s;
+            display: block;
+            margin-top: 10px;
+            text-align: center;
+        }
+        .btn-logout-interno:hover {
+            background-color: #ef4444;
+            color: white;
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+        }
+    </style>
+
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+
+    <header>
+        <div class="logo">🍽️ ReservaMesa</div>
+        <div class="botones-acceso" id="navegacion-superior">
+            <button id="btn-global-restaurante" onclick="cambiarSeccionGlobal('restaurante')">Entrar Restaurante</button>
+            <button id="btn-global-usuario" class="seccion-activa" onclick="cambiarSeccionGlobal('usuario')">Entrar Usuario</button>
+        </div>
+    </header>
+
+    <div class="zona-centrada" id="contenedor-dinamico-ajuste">
+        
+        <!-- PANTALLA 1: ACCESO (LOGIN/REGISTRO) -->
+        <div class="contenedor-principal" id="pantalla-acceso">
+            <div class="icono-app" id="icono-dinamico">👤</div>
+            <h2 class="titulo-formulario" id="texto-titulo-principal">Área de Usuarios</h2>
+            <p class="subtitulo-formulario" id="texto-subtitulo">Gestiona tus reservas y encuentra mesa al instante</p>
+
+            <div class="selector-pestaña">
+                <button id="tab-login" class="activa" onclick="alternarPestaña('login')">Iniciar Sesión</button>
+                <button id="tab-registro" onclick="alternarPestaña('registro')">Registrarse</button>
+            </div>
+
+            <div class="formulario">
+                <!-- Campos Usuario Cliente -->
+                <div class="grupo-input oculto" id="grupo-nombre-usuario">
+                    <label>Nombre</label>
+                    <div class="input-icono"><span>👤</span><input type="text" id="nombre-usuario-campo" placeholder="Tu nombre"></div>
+                </div>
+
+                <div class="grupo-input oculto" id="grupo-apellidos-usuario">
+                    <label>Apellidos</label>
+                    <div class="input-icono"><span>👤</span><input type="text" id="apellidos-usuario-campo" placeholder="Tus apellidos"></div>
+                </div>
+
+                <div class="grupo-input oculto" id="grupo-telefono-usuario">
+                    <label>Número de Teléfono</label>
+                    <div class="input-icono"><span>📞</span><input type="tel" id="telefono-usuario-campo" placeholder="Ej: 600 000 000"></div>
+                </div>
+
+                <!-- Campos Restaurante -->
+                <div class="grupo-input oculto" id="grupo-nombre-restaurante">
+                    <label>Nombre del Restaurante</label>
+                    <div class="input-icono"><span>🏪</span><input type="text" id="nombre-restaurante-campo" placeholder="Ej: Pizzería Carlos"></div>
+                </div>
+
+                <div class="grupo-input oculto" id="grupo-telefono-restaurante">
+                    <label>Número de Teléfono del Local</label>
+                    <div class="input-icono"><span>📞</span><input type="tel" id="telefono-restaurante-campo" placeholder="Ej: 910 000 000"></div>
+                </div>
+
+                <div class="grupo-input oculto" id="grupo-direccion-restaurante">
+                    <label>Calle y Número</label>
+                    <div class="input-icono"><span>📍</span><input type="text" id="direccion-restaurante-campo" placeholder="Ej: Calle Gran Vía, 12"></div>
+                </div>
+
+                <div class="grupo-input oculto" id="grupo-ciudad-restaurante">
+                    <label>Localidad / Ciudad</label>
+                    <div class="input-icono"><span>🏙️</span><input type="text" id="ciudad-restaurante-campo" placeholder="Ej: Madrid"></div>
+                </div>
+
+                <div class="grupo-input oculto" id="grupo-cp-restaurante">
+                    <label>Código Postal (CP)</label>
+                    <div class="input-icono"><span>📮</span><input type="text" id="cp-restaurante-campo" placeholder="Ej: 28013"></div>
+                </div>
+
+                <div class="grupo-input oculto" id="grupo-web-restaurante">
+                    <label>Página Web (Opcional)</label>
+                    <div class="input-icono"><span>🌐</span><input type="url" id="web-restaurante-campo" placeholder="Ej: www.tuweb.com"></div>
+                </div>
+
+                <div class="grupo-input">
+                    <label id="label-correo">Correo Electrónico</label>
+                    <div class="input-icono"><span>✉️</span><input type="email" id="email-campo" placeholder="tu@correo.com"></div>
+                </div>
+
+                <div class="grupo-input">
+                    <label>Contraseña</label>
+                    <div class="input-icono"><span>🔒</span><input type="password" id="pass-campo" placeholder="••••••••"></div>
+                </div>
+
+                <button class="btn-enviar" id="btn-principal-submit">
+                    <span id="icono-boton">➜</span> <span id="texto-boton">Entrar a la App</span>
+                </button>
+
+                <div class="texto-error" id="mensaje-error-pantalla">el usuario o la contraseña es incorrecta</div>
+            </div>
+        </div>
+
+        <!-- PANTALLA 2: INTERIOR DEL USUARIO -->
+        <div class="pantalla-interior oculto" id="pantalla-interior-usuario">
+            <div class="barra-pestañas-app" id="menu-navegacion-usuario">
+                <button id="subtab-inicio" class="activa" onclick="cambiarSubPestañaUsuario('inicio')">🏠 Inicio</button>
+                <button id="subtab-nuevo" class="btn-mas-central" onclick="cambiarSubPestañaUsuario('nuevo')">➕ Reservar Mesa</button>
+                <button id="subtab-mapa" onclick="cambiarSubPestañaUsuario('mapa')">🗺️ Mapa</button>
+                <button id="subtab-perfil" onclick="cambiarSubPestañaUsuario('perfil')">👤 Mi Perfil</button>
+            </div>
+
+            <!-- SUBSECCIÓN: INICIO -->
+            <div id="subseccion-usuario-inicio">
+                <h2 style="color: #ff5a36; margin-top:0; text-align: left;" id="saludo-usuario">👋 ¡Bienvenido!</h2>
+                <div class="seccion-reservas-panel">
+                    <div class="titulo-seccion-reservas">Tus Reservas:</div>
+                    <div id="lista-reservas-usuario">
+                        <div class="reserva-vacia">No tienes ninguna reserva activa en este momento.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NUEVA PÁGINA INDEPENDIENTE DE DETALLES COMPLETA -->
+            <div id="subseccion-usuario-detalles-completa" class="pagina-completa-detalles oculto">
+                <button class="btn-volver-atras-detalles" onclick="regresarAlInicioDesdeDetalles()">← Volver a Mis Reservas</button>
+                <h2 style="color: #ff5a36; margin-top:0;" id="detalles-nombre-restaurante">Nombre del Restaurante</h2>
+                
+                <div class="mapa-estatico-detalles">
+                    <iframe id="detalles-iframe-mapa" width="100%" height="100%" style="border:0; border-radius: 12px;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+                
+                <p class="texto-direccion-exacta" id="detalles-direccion-exacta">📍 <b>Dirección exacta:</b> Calle Ejemplo, 12, Madrid</p>
+                <div class="descripcion-reserva-resumen" id="detalles-descripcion-resumen">Mesa para X, el XX de XXXX a las XX:XX</div>
+                
+                <div class="footer-bloque-detalles">
+                    <div class="seccion-confirmacion-aviso">
+                        <h5>Confirmacion de la cita</h5>
+                        <p>se le preguntara si va a ir el dia anterior de la cita y tendra que confirmar</p>
+                    </div>
+                    <button class="btn-anular-cita-accion" id="btn-anular-desde-detalles">Anular Cita</button>
+                </div>
+                <p class="enlace-web-establecimiento" id="detalles-web-link">🌐 Página web: No disponible</p>
+            </div>
+
+            <!-- SUBSECCIÓN: MAPA GENERAL (AHORA TIENE EL MISMO MAPA INTEGRADO) -->
+            <div id="subseccion-usuario-mapa" class="oculto">
+                <h3 style="text-align: left; color: #ff5a36; margin-top: 0;">🗺️ Explorar Restaurantes</h3>
+                <div class="mapa-simulado mapa-general-grande">
+                    <iframe src="https://maps.google.com/maps?q=Madrid&t=&z=12&ie=UTF8&iwloc=&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+
+            <!-- SUBSECCIÓN: NUEVA RESERVA -->
+            <div id="subseccion-usuario-nuevo" class="oculto">
+                <h3 style="text-align: left; color: #ff5a36; margin-top: 0;">🍽️ Solicitar una nueva Mesa</h3>
+                
+                <div class="contenedor-pasos">
+                    <div class="indicador-pasos">
+                        <div class="paso-nodo activo" id="nodo-p1">1. Elegir Local</div>
+                        <div class="paso-nodo" id="nodo-p2">2. Fecha y Hora</div>
+                        <div class="paso-nodo" id="nodo-p3">3. Comensales</div>
+                    </div>
+
+                    <!-- PASO 1 -->
+                    <div id="flujo-paso-1">
+                        <label>Buscar o seleccionar restaurante</label>
+                        <div class="input-icono" style="margin-top: 8px;">
+                            <span>🔍</span>
+                            <select id="select-restaurante-reserva" onchange="actualizarMarcadorMapa()">
+                                <option value="">-- Selecciona un restaurante contratado --</option>
+                            </select>
+                        </div>
+                        <div class="mapa-simulado">
+                            <iframe id="iframe-mapa-nuevo" src="https://maps.google.com/maps?q=Madrid&t=&z=12&ie=UTF8&iwloc=&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+                    </div>
+
+                    <!-- PASO 2 -->
+                    <div id="flujo-paso-2" class="oculto">
+                        <div class="grupo-input">
+                            <label>Selecciona el Día</label>
+                            <input type="date" id="fecha-reserva-campo" style="padding-left: 15px; margin-top:8px;">
+                        </div>
+                        <div class="grupo-input" style="margin-top: 15px;">
+                            <label>Selecciona la Hora</label>
+                            <input type="time" id="hora-reserva-campo" style="padding-left: 15px; margin-top:8px;">
+                        </div>
+                    </div>
+
+                    <!-- PASO 3 -->
+                    <div id="flujo-paso-3" class="oculto">
+                        <label>¿Cuántas personas asistirán?</label>
+                        <div class="input-icono" style="margin-top: 8px;">
+                            <span>👥</span>
+                            <select id="personas-reserva-campo">
+                                <option value="1">1 Persona</option>
+                                <option value="2" selected>2 Personas</option>
+                                <option value="3">3 Personas</option>
+                                <option value="4">4 Personas</option>
+                                <option value="5">5 Personas</option>
+                                <option value="6">6 Personas</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="botones-flujo">
+                        <button class="btn-flujo-atras oculto" id="btn-flujo-atras" onclick="flujoAtras()">Atrás</button>
+                        <button class="btn-flujo-siguiente" id="btn-flujo-siguiente" onclick="flujoSiguiente()">Siguiente ➜</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUBSECCIÓN: MI CUENTA DE USUARIO -->
+            <div id="subseccion-usuario-perfil" class="oculto">
+                <h3 style="text-align: left; color: #ff5a36; margin-top: 0;">👤 Mi Cuenta</h3>
+                <div class="bloque-perfil">
+                    <div class="avatar-perfil-svg">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-7 8-7s8 3 8 7"/></svg>
+                    </div>
+                    <div class="detalles-usuario-perfil">
+                        <h3 id="perfil-nombre-completo">Cargando nombre...</h3>
+                        <p>✉️ <b>Correo Electrónico:</b> <span id="perfil-email">---</span></p>
+                        <p>📞 <b>Teléfono de contacto:</b> <span id="perfil-telefono">---</span></p>
+                        <p>📅 <b>Miembro desde:</b> <span id="perfil-fecha-registro" class="resaltado-perfil">---</span></p>
+                    </div>
+                </div>
+                <button class="btn-logout-interno" onclick="ejecutarCierreSesionGlobal()">Cerrar Sesión</button>
+            </div>
+        </div>
+
+        <!-- PANTALLA 3: INTERIOR DEL RESTAURANTE -->
+        <div class="pantalla-interior oculto" id="pantalla-interior-restaurante">
+            <div class="barra-pestañas-app">
+                <button id="subtab-rest-reservas" class="activa" onclick="cambiarSubPestañaRestaurante('reservas')">📅 Ver Reservas</button>
+                <button id="subtab-rest-perfil" onclick="cambiarSubPestañaRestaurante('perfil')">🏪 Mi Cuenta</button>
+            </div>
+
+            <!-- SUBSECCIÓN RESTAURANTE: RESERVAS -->
+            <div id="subseccion-restaurante-reservas">
+                <h2 style="color: #ff5a36; margin-top:0; text-align: left;" id="saludo-restaurante">🏪 Panel del Restaurante</h2>
+                <div class="layout-restaurante">
+                    <div class="tarjeta-info" style="margin-top: 0;">
+                        <h3 style="margin-top: 0; font-size:16px; color:#ff5a36;">📅 Seleccionar Día de Trabajo</h3>
+                        <input type="date" id="calendario-filtro-admin" class="input-calendario-admin" onchange="cargarReservasRestauranteDia()">
+                    </div>
+                    <div class="tarjeta-info" style="margin-top: 0;">
+                        <h3 style="margin-top: 0; font-size:16px;" id="titulo-dia-citas">Citas de hoy</h3>
+                        <div id="lista-reservas-restaurante">
+                            <div class="reserva-vacia">Selecciona una fecha para listar las mesas reservadas.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUBSECCIÓN RESTAURANTE: MI PERFIL/CUENTA -->
+            <div id="subseccion-restaurante-perfil" class="oculto">
+                <h3 style="text-align: left; color: #ff5a36; margin-top: 0;">🏪 Datos de mi Establecimiento</h3>
+                <div class="bloque-perfil">
+                    <div class="avatar-perfil-svg" style="border-color: #ff5a36;">
+                        <svg viewBox="0 0 24 24" style="stroke: #ffffff;"><path d="M3 21h18M4 21V8l8-4 8 4v13M9 21v-6h6v6"/></svg>
+                    </div>
+                    <div class="detalles-usuario-perfil">
+                        <h3 id="perfil-rest-nombre">Cargando local...</h3>
+                        <p>📍 <b>Dirección fiscal:</b> <span id="perfil-rest-direccion">---</span></p>
+                        <p>🏙️ <b>Localidad y CP:</b> <span id="perfil-rest-localidad">---</span></p>
+                        <p>📞 <b>Teléfono público:</b> <span id="perfil-rest-telefono">---</span></p>
+                        <p>🌐 <b>Sitio web vinculado:</b> <span id="perfil-rest-web" class="resaltado-perfil">---</span></p>
+                    </div>
+                </div>
+                <button class="btn-logout-interno" onclick="ejecutarCierreSesionGlobal()">Cerrar Sesión</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- VENTANA POPUP / MODAL NATIVA DE ANULACIÓN -->
+    <div id="modal-confirmar-anulacion" class="modal-anular-pantalla oculto">
+        <div class="modal-anular-contenido">
+            <h3>⚠️ Confirmar Cancelación</h3>
+            <p>¿Seguro que quieres anular la cita?</p>
+            <div class="modal-botones-flex">
+                <button class="btn-modal-cancelar" onclick="cerrarModalAnulacion()">Volver</button>
+                <button class="btn-modal-confirmar" id="btn-ejecutar-anulacion-modal">Sí, Anular Cita</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const firebaseConfig = {
+          apiKey: "AIzaSyCI2Prwq-gjnEHga1PA5wbE3j5xmPQtKpg",
+          authDomain: "restaurante-ce3c8.firebaseapp.com",
+          projectId: "restaurante-ce3c8",
+          storageBucket: "restaurante-ce3c8.firebasestorage.app",
+          messagingSenderId: "303314247342",
+          appId: "1:303314247342:web:cc05d4360d46b3ad02173f"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+
+        window.seccionGlobal = 'usuario';
+        window.modoAuth = 'login'; 
+        window.pasoActualFlujo = 1;
+        window.usuarioLogeadoUid = null;
+        window.restaurantesCacheMap = {};
+        window.idReservaAAnularTemporal = null; // Almacenamiento temporal para el Modal
+
+        window.cambiarSeccionGlobal = function(seccion) {
+            window.limpiarError();
+            window.seccionGlobal = seccion;
+            const btnU = document.getElementById('btn-global-usuario');
+            const btnR = document.getElementById('btn-global-restaurante');
+            const icono = document.getElementById('icono-dinamico');
+            const titulo = document.getElementById('texto-titulo-principal');
+            const subtitulo = document.getElementById('texto-subtitulo');
+            const labelCorreo = document.getElementById('label-correo');
+
+            if(seccion === 'usuario') {
+                btnU.classList.add('seccion-activa');
+                btnR.classList.remove('seccion-activa');
+                icono.innerText = "👤";
+                titulo.innerText = "Área de Usuarios";
+                subtitulo.innerText = "Gestiona tus reservas y encuentra mesa al instante";
+                labelCorreo.innerText = "Correo Electrónico";
+            } else {
+                btnR.classList.add('seccion-activa');
+                btnU.classList.remove('seccion-activa');
+                icono.innerText = "🏪";
+                titulo.innerText = "Área Restaurantes";
+                subtitulo.innerText = "Controla tus mesas disponibles en tiempo real";
+                labelCorreo.innerText = "Correo del Restaurante";
+            }
+            window.alternarPestaña('login');
+        }
+
+        window.alternarPestaña = function(modo) {
+            window.limpiarError();
+            window.modoAuth = modo; 
+            const tabLogin = document.getElementById('tab-login');
+            const tabRegistro = document.getElementById('tab-registro');
+            const textoBoton = document.getElementById('texto-boton');
+            
+            const campoNombreU = document.getElementById('grupo-nombre-usuario');
+            const campoApellidosU = document.getElementById('grupo-apellidos-usuario');
+            const campoTelefU = document.getElementById('grupo-telefono-usuario');
+            const campoNombreR = document.getElementById('grupo-nombre-restaurante');
+            const campoTelefR = document.getElementById('grupo-telefono-restaurante');
+            const campoDireccionR = document.getElementById('grupo-direccion-restaurante');
+            const campoCiudadR = document.getElementById('grupo-ciudad-restaurante');
+            const campoCpR = document.getElementById('grupo-cp-restaurante');
+            const campoWebR = document.getElementById('grupo-web-restaurante');
+
+            campoNombreU.classList.add('oculto');
+            campoApellidosU.classList.add('oculto');
+            campoTelefU.classList.add('oculto');
+            campoNombreR.classList.add('oculto');
+            campoTelefR.classList.add('oculto');
+            campoDireccionR.classList.add('oculto');
+            campoCiudadR.classList.add('oculto');
+            campoCpR.classList.add('oculto');
+            campoWebR.classList.add('oculto');
+
+            if(modo === 'login') {
+                tabLogin.classList.add('activa');
+                tabRegistro.classList.remove('activa');
+                textoBoton.innerText = window.seccionGlobal === 'usuario' ? "Entrar a la App" : "Acceder al Panel";
+            } else {
+                tabRegistro.classList.add('activa');
+                tabLogin.classList.remove('activa');
+                textoBoton.innerText = "Crear Nueva Cuenta";
+
+                if(window.seccionGlobal === 'usuario') {
+                    campoNombreU.classList.remove('oculto');
+                    campoApellidosU.classList.remove('oculto');
+                    campoTelefU.classList.remove('oculto');
+                } else {
+                    campoNombreR.classList.remove('oculto');
+                    campoTelefR.classList.remove('oculto');
+                    campoDireccionR.classList.remove('oculto');
+                    campoCiudadR.classList.remove('oculto');
+                    campoCpR.classList.remove('oculto');
+                    campoWebR.classList.remove('oculto');
+                }
+            }
+        }
+
+        window.cambiarSubPestañaUsuario = function(subtab) {
+            document.getElementById('subseccion-usuario-inicio').classList.add('oculto');
+            document.getElementById('subseccion-usuario-mapa').classList.add('oculto');
+            document.getElementById('subseccion-usuario-nuevo').classList.add('oculto');
+            document.getElementById('subseccion-usuario-perfil').classList.add('oculto');
+            document.getElementById('subseccion-usuario-detalles-completa').classList.add('oculto');
+            document.getElementById('menu-navegacion-usuario').classList.remove('oculto');
+            
+            document.getElementById('subtab-inicio').classList.remove('activa');
+            document.getElementById('subtab-nuevo').classList.remove('activa');
+            document.getElementById('subtab-mapa').classList.remove('activa');
+            document.getElementById('subtab-perfil').classList.remove('activa');
+
+            if(subtab === 'inicio') {
+                document.getElementById('subseccion-usuario-inicio').classList.remove('oculto');
+                document.getElementById('subtab-inicio').classList.add('activa');
+                window.cargarReservasDelUsuarioCliente();
+            } else if(subtab === 'mapa') {
+                document.getElementById('subseccion-usuario-mapa').classList.remove('oculto');
+                document.getElementById('subtab-mapa').classList.add('activa');
+            } else if(subtab === 'nuevo') {
+                document.getElementById('subseccion-usuario-nuevo').classList.remove('oculto');
+                document.getElementById('subtab-nuevo').classList.add('activa');
+            } else if(subtab === 'perfil') {
+                document.getElementById('subseccion-usuario-perfil').classList.remove('oculto');
+                document.getElementById('subtab-perfil').classList.add('activa');
+                window.cargarDatosPerfilUsuario();
+            }
+        }
+
+        window.cambiarSubPestañaRestaurante = function(subtab) {
+            document.getElementById('subseccion-restaurante-reservas').classList.add('oculto');
+            document.getElementById('subseccion-restaurante-perfil').classList.add('oculto');
+            document.getElementById('subtab-rest-reservas').classList.remove('activa');
+            document.getElementById('subtab-rest-perfil').classList.remove('activa');
+
+            if(subtab === 'reservas') {
+                document.getElementById('subseccion-restaurante-reservas').classList.remove('oculto');
+                document.getElementById('subtab-rest-reservas').classList.add('activa');
+            } else if(subtab === 'perfil') {
+                document.getElementById('subseccion-restaurante-perfil').classList.remove('oculto');
+                document.getElementById('subtab-rest-perfil').classList.add('activa');
+                window.cargarDatosPerfilRestaurante();
+            }
+        }
+
+        window.limpiarError = function() {
+            document.getElementById('mensaje-error-pantalla').style.display = 'none';
+        }
+
+        window.mostrarErrorGrafico = function(mensaje) {
+            const contenedorError = document.getElementById('mensaje-error-pantalla');
+            contenedorError.innerText = mensaje;
+            contenedorError.style.display = 'block';
+        }
+
+        window.cargarListaRestaurantesSelect = function() {
+            const selector = document.getElementById('select-restaurante-reserva');
+            if(!selector) return;
+            selector.innerHTML = '<option value="">-- Selecciona un restaurante contratado --</option>';
+            window.restaurantesCacheMap = {};
+            
+            db.collection("restaurantes").get().then((querySnapshot) => {
+                querySnapshot.forEach((doc) => {
+                    window.restaurantesCacheMap[doc.id] = doc.data();
+                    let opt = document.createElement('option');
+                    opt.value = doc.id;
+                    opt.innerText = `${doc.data().nombre} (${doc.data().ciudad || ''})`;
+                    selector.appendChild(opt);
+                });
+                window.cargarReservasDelUsuarioCliente();
+            });
+        }
+
+        window.actualizarMarcadorMapa = function() {
+            const selector = document.getElementById('select-restaurante-reserva');
+            const iframe = document.getElementById('iframe-mapa-nuevo');
+            if(selector.value !== "") {
+                const restInfo = window.restaurantesCacheMap[selector.value];
+                if(restInfo) {
+                    iframe.src = `https://maps.google.com/maps?q=${encodeURIComponent(restInfo.direccion + ' ' + restInfo.ciudad)}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+                }
+            }
+        }
+
+        window.procesarGuardadoReservaFinal = function() {
+            const restId = document.getElementById('select-restaurante-reserva').value;
+            const restNombre = window.restaurantesCacheMap[restId] ? window.restaurantesCacheMap[restId].nombre : "Establecimiento";
+            const fecha = document.getElementById('fecha-reserva-campo').value;
+            const hora = document.getElementById('hora-reserva-campo').value;
+            const comensales = document.getElementById('personas-reserva-campo').value;
+
+            if(!restId || !fecha || !hora || !comensales) {
+                alert("Por favor rellena todos los pasos.");
+                return;
+            }
+
+            db.collection("usuarios").doc(window.usuarioLogeadoUid).get().then((userSnap) => {
+                let nombreCliente = "Cliente Anónimo";
+                if(userSnap.exists){
+                    nombreCliente = `${userSnap.data().nombre} ${userSnap.data().apellidos || ''}`;
+                }
+
+                db.collection("reservas").add({
+                    usuarioId: window.usuarioLogeadoUid,
+                    clienteNombre: nombreCliente,
+                    restauranteId: restId,
+                    restauranteNombre: restNombre,
+                    fecha: fecha,
+                    hora: hora,
+                    personas: comensales,
+                    timestampCreacion: new Date().getTime()
+                }).then(() => {
+                    alert("¡Mesa reservada con éxito!");
+                    document.getElementById('select-restaurante-reserva').value = "";
+                    document.getElementById('fecha-reserva-campo').value = "";
+                    document.getElementById('hora-reserva-campo').value = "";
+                    window.pasoActualFlujo = 1;
+                    window.actualizarInterfazFlujo();
+                    window.cambiarSubPestañaUsuario('inicio');
+                });
+            });
+        }
+
+        // REDIRECCIÓN A PÁGINA DE DETALLES INDEPENDIENTE
+        window.irAPaginaDetalles = function(reservaId, restId, personas, fechaRaw, hora) {
+            const restInfo = window.restaurantesCacheMap[restId];
+            if(!restInfo) return;
+
+            // Ocultar inicio y menú superior de navegación
+            document.getElementById('subseccion-usuario-inicio').classList.add('oculto');
+            document.getElementById('menu-navegacion-usuario').classList.add('oculto');
+            
+            // Mostrar bloque completo de detalles
+            const seccionDetalles = document.getElementById('subseccion-usuario-detalles-completa');
+            seccionDetalles.classList.remove('oculto');
+
+            // Formatear fecha legible
+            const partesFecha = fechaRaw.split('-');
+            let fechaLegible = fechaRaw;
+            if(partesFecha.length === 3) {
+                const meses = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+                fechaLegible = `${partesFecha[2]} de ${meses[parseInt(partesFecha[1])-1]} de ${partesFecha[0]}`;
+            }
+
+            // Inyectar datos dinámicos en la UI
+            document.getElementById('detalles-nombre-restaurante').innerText = restInfo.nombre;
+            document.getElementById('detalles-direccion-exacta').innerHTML = `📍 <b>Dirección exacta:</b> ${restInfo.direccion}, ${restInfo.ciudad} (CP: ${restInfo.cp})`;
+            document.getElementById('detalles-descripcion-resumen').innerText = `Mesa para ${personas}, el ${fechaLegible} a las ${hora}`;
+            
+            // Cargar mapa
+            document.getElementById('detalles-iframe-mapa').src = `https://maps.google.com/maps?q=${encodeURIComponent(restInfo.direccion + ' ' + restInfo.ciudad)}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+
+            // Evaluar enlace Web
+            const linkWebContainer = document.getElementById('detalles-web-link');
+            if(restInfo.paginaWeb && restInfo.paginaWeb.trim() !== "") {
+                let linkLimpio = restInfo.paginaWeb.startsWith('http') ? restInfo.paginaWeb : `https://${restInfo.paginaWeb}`;
+                linkWebContainer.innerHTML = `🌐 Pagina web: <a href="${linkLimpio}" target="_blank">${restInfo.paginaWeb}</a>`;
+            } else {
+                linkWebContainer.innerHTML = `🌐 Pagina web: No disponible`;
+            }
+
+            // Vincular acción de borrado al botón interno
+            document.getElementById('btn-anular-desde-detalles').onclick = function() {
+                window.abrirModalConfirmacionAnular(reservaId);
+            };
+        }
+
+        window.regresarAlInicioDesdeDetalles = function() {
+            window.cambiarSubPestañaUsuario('inicio');
+        }
+
+        // CONTROL DEL MODAL DE CONFIRMACIÓN INTEGRADO EN LA APP
+        window.abrirModalConfirmacionAnular = function(reservaId) {
+            window.idReservaAAnularTemporal = reservaId;
+            document.getElementById('modal-confirmar-anulacion').classList.remove('oculto');
+        }
+
+        window.cerrarModalAnulacion = function() {
+            document.getElementById('modal-confirmar-anulacion').classList.add('oculto');
+            window.idReservaAAnularTemporal = null;
+        }
+
+        // EJECUCIÓN DIRECTA DESDE EL BOTÓN DEL MODAL
+        document.getElementById('btn-ejecutar-anulacion-modal').addEventListener('click', () => {
+            if(window.idReservaAAnularTemporal) {
+                db.collection("reservas").doc(window.idReservaAAnularTemporal).delete().then(() => {
+                    window.cerrarModalAnulacion();
+                    alert("Reserva anulada con éxito.");
+                    window.cambiarSubPestañaUsuario('inicio');
+                }).catch((error) => {
+                    alert("Error: " + error.message);
+                });
+            }
+        });
+
+        // RENDERIZAR LISTA SIMPLIFICADA DE RESERVAS
+        window.cargarReservasDelUsuarioCliente = function() {
+            const contenedor = document.getElementById('lista-reservas-usuario');
+            if(!contenedor) return;
+
+            db.collection("reservas").where("usuarioId", "==", window.usuarioLogeadoUid).get().then((querySnapshot) => {
+                if(querySnapshot.empty) {
+                    contenedor.innerHTML = '<div class="reserva-vacia">No tienes ninguna reserva activa.</div>';
+                    return;
+                }
+                contenedor.innerHTML = '';
+                let contadorValidas = 0;
+
+                querySnapshot.forEach((doc) => {
+                    const data = doc.data();
+                    const rId = doc.id;
+                    
+                    const restInfo = window.restaurantesCacheMap[data.restauranteId];
+                    if(!restInfo) { doc.ref.delete(); return; }
+                    contadorValidas++;
+
+                    contenedor.innerHTML += `
+                        <div class="tarjeta-reserva-activa">
+                            <div class="reserva-fila-visible">
+                                <div class="info-reserva-detalles">
+                                    <h4>🏪 Local: ${data.restauranteNombre}</h4>
+                                    <p>📅 Día: ${data.fecha} — ⏰ Hora: ${data.hora}h</p>
+                                </div>
+                                <div class="lado-derecho-tarjeta">
+                                    <div class="badge-reserva">👥 ${data.personas} pax</div>
+                                    <button class="btn-abrir-detalles" onclick="irAPaginaDetalles('${rId}', '${data.restauranteId}', '${data.personas}', '${data.fecha}', '${data.hora}')">Detalles</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                if(contadorValidas === 0) {
+                    contenedor.innerHTML = '<div class="reserva-vacia">No tienes ninguna reserva activa.</div>';
+                }
+            });
+        }
+
+        window.cargarReservasRestauranteDia = function() {
+            const fechaSeleccionada = document.getElementById('calendario-filtro-admin').value;
+            const contenedor = document.getElementById('lista-reservas-restaurante');
+            const tituloDia = document.getElementById('titulo-dia-citas');
+            
+            if(!fechaSeleccionada) return;
+            tituloDia.innerText = `Citas del día: ${fechaSeleccionada}`;
+
+            db.collection("reservas")
+              .where("restauranteId", "==", window.usuarioLogeadoUid)
+              .where("fecha", "==", fechaSeleccionada)
+              .get().then((querySnapshot) => {
+                if(querySnapshot.empty) {
+                    contenedor.innerHTML = '<div class="reserva-vacia">No hay ninguna reserva agendada.</div>';
+                    return;
+                }
+                
+                let listaReservas = [];
+                querySnapshot.forEach((doc) => { loc = doc.data(); listaReservas.push(loc); });
+                listaReservas.sort((a, b) => a.hora.localeCompare(b.hora));
+
+                contenedor.innerHTML = '';
+                listaReservas.forEach((data) => {
+                    contenedor.innerHTML += `
+                        <div class="tarjeta-reserva-activa" style="border-left-color: #ff5a36;">
+                            <div class="reserva-fila-visible">
+                                <div class="info-reserva-detalles">
+                                    <h4>👤 Cliente: ${data.clienteNombre}</h4>
+                                    <p>⏰ Hora: <b>${data.hora}h</b></p>
+                                </div>
+                                <div class="badge-reserva" style="color: #ff5a36;">👥 ${data.personas} pers.</div>
+                            </div>
+                        </div>
+                    `;
+                });
+              });
+        }
+
+        window.cargarDatosPerfilUsuario = function() {
+            const usr = auth.currentUser;
+            if(!usr) return;
+
+            db.collection("usuarios").doc(usr.uid).get().then((docSnap) => {
+                if(docSnap.exists) {
+                    const data = docSnap.data();
+                    document.getElementById('perfil-nombre-completo').innerText = `${data.nombre} ${data.apellidos || ''}`;
+                    document.getElementById('perfil-email').innerText = data.correo || usr.email;
+                    document.getElementById('perfil-telefono').innerText = data.telefono || 'No registrado';
+                    
+                    if(usr.metadata && usr.metadata.creationTime) {
+                        const fechaObj = new Date(usr.metadata.creationTime);
+                        const opciones = { year: 'numeric', month: 'long', day: 'numeric' };
+                        document.getElementById('perfil-fecha-registro').innerText = fechaObj.toLocaleDateString('es-ES', opciones);
+                    } else {
+                        document.getElementById('perfil-fecha-registro').innerText = "Reciente";
+                    }
+                }
+            });
+        }
+
+        window.cargarDatosPerfilRestaurante = function() {
+            const usr = auth.currentUser;
+            if(!usr) return;
+
+            db.collection("restaurantes").doc(usr.uid).get().then((docSnap) => {
+                if(docSnap.exists) {
+                    const data = docSnap.data();
+                    document.getElementById('perfil-rest-nombre').innerText = data.nombre || "Restaurante Registrado";
+                    document.getElementById('perfil-rest-direccion').innerText = data.direccion || "No especificada";
+                    document.getElementById('perfil-rest-localidad').innerText = `${data.ciudad || '---'} (CP: ${data.cp || '---'})`;
+                    document.getElementById('perfil-rest-telefono').innerText = data.telefono || "No especificado";
+                    document.getElementById('perfil-rest-web').innerText = data.paginaWeb || "Ninguna vinculada";
+                }
+            });
+        }
+
+        window.ejecutarCierreSesionGlobal = function() {
+            auth.signOut().then(() => { window.location.reload(); });
+        }
+
+        window.irAlPanelInterior = function(rol, uid) {
+            window.usuarioLogeadoUid = uid;
+            let coleccion = rol === 'usuario' ? 'usuarios' : 'restaurantes';
+            
+            db.collection(coleccion).doc(uid).get().then((snapshot) => {
+                let nombreReal = "Amigo"; 
+                if (snapshot.exists) { nombreReal = snapshot.data().nombre; }
+
+                document.getElementById('contenedor-dinamico-ajuste').style.alignItems = 'flex-start';
+                document.getElementById('navegacion-superior').classList.add('oculto');
+
+                if(rol === 'usuario') {
+                    document.getElementById('saludo-usuario').innerText = `👋 ¡Hola ${nombreReal}!`;
+                    document.getElementById('pantalla-interior-usuario').classList.remove('oculto');
+                    window.cargarListaRestaurantesSelect();
+                } else if(rol === 'restaurante') {
+                    document.getElementById('saludo-restaurante').innerText = `🏪 Panel: ${nombreReal}`;
+                    document.getElementById('pantalla-interior-restaurante').classList.remove('oculto');
+                    const hoy = new Date().toISOString().split('T')[0];
+                    document.getElementById('calendario-filtro-admin').value = hoy;
+                    window.cargarReservasRestauranteDia();
+                }
+                document.getElementById('pantalla-acceso').classList.add('oculto');
+            });
+        }
+
+        window.actualizarInterfazFlujo = function() {
+            document.getElementById('flujo-paso-1').classList.add('oculto');
+            document.getElementById('flujo-paso-2').classList.add('oculto');
+            document.getElementById('flujo-paso-3').classList.add('oculto');
+            document.getElementById('nodo-p1').classList.remove('activo');
+            document.getElementById('nodo-p2').classList.remove('activo');
+            document.getElementById('nodo-p3').classList.remove('activo');
+
+            document.getElementById(`flujo-paso-${window.pasoActualFlujo}`).classList.remove('oculto');
+            document.getElementById(`nodo-p${window.pasoActualFlujo}`).classList.add('activo');
+
+            const btnAtras = document.getElementById('btn-flujo-atras');
+            const btnSig = document.getElementById('btn-flujo-siguiente');
+
+            if(window.pasoActualFlujo === 1) {
+                btnAtras.classList.add('oculto');
+                btnSig.innerText = "Siguiente ➜";
+            } else if(window.pasoActualFlujo === 2) {
+                btnAtras.classList.remove('oculto');
+                btnSig.innerText = "Siguiente ➜";
+            } else if(window.pasoActualFlujo === 3) {
+                btnAtras.classList.remove('oculto');
+                btnSig.innerText = "Confirmar Reserva 🍽️";
+            }
+        }
+
+        window.flujoSiguiente = function() {
+            if(window.pasoActualFlujo === 1) {
+                if(document.getElementById('select-restaurante-reserva').value === "") { alert("Selecciona un restaurante."); return; }
+                window.pasoActualFlujo = 2;
+            } else if(window.pasoActualFlujo === 2) {
+                if(!document.getElementById('fecha-reserva-campo').value || !document.getElementById('hora-reserva-campo').value) { alert("Selecciona fecha y hora."); return; }
+                window.pasoActualFlujo = 3;
+            } else if(window.pasoActualFlujo === 3) {
+                window.procesarGuardadoReservaFinal();
+                return;
+            }
+            window.actualizarInterfazFlujo();
+        }
+
+        window.flujoAtras = function() {
+            if(window.pasoActualFlujo > 1) { window.pasoActualFlujo--; window.actualizarInterfazFlujo(); }
+        }
+
+        document.getElementById('btn-principal-submit').addEventListener('click', () => {
+            window.limpiarError();
+            const email = document.getElementById('email-campo').value;
+            const password = document.getElementById('pass-campo').value;
+
+            if(!email || !password) { window.mostrarErrorGrafico("Introduce correo y contraseña."); return; }
+
+            if(window.modoAuth === 'registro') {
+                if(window.seccionGlobal === 'usuario') {
+                    const nombreUsr = document.getElementById('nombre-usuario-campo').value;
+                    const apellidosUsr = document.getElementById('apellidos-usuario-campo').value;
+                    const telfUsr = document.getElementById('telefono-usuario-campo').value;
+                    
+                    if(!nombreUsr || !apellidosUsr || !telfUsr) { window.mostrarErrorGrafico("Introduce todos tus datos personales."); return; }
+                    
+                    auth.createUserWithEmailAndPassword(email, password).then((userCredential) => {
+                        return db.collection("usuarios").doc(userCredential.user.uid).set({
+                            nombre: nombreUsr, apellidos: apellidosUsr, telefono: telfUsr, correo: email, rol: "usuario"
+                        }).then(() => { window.irAlPanelInterior('usuario', userCredential.user.uid); });
+                    }).catch((err) => { window.mostrarErrorGrafico(err.message); });
+                } else {
+                    const nombreRest = document.getElementById('nombre-restaurante-campo').value;
+                    const telfRest = document.getElementById('telefono-restaurante-campo').value;
+                    const direccionRest = document.getElementById('direccion-restaurante-campo').value;
+                    const ciudadRest = document.getElementById('ciudad-restaurante-campo').value;
+                    const cpRest = document.getElementById('cp-restaurante-campo').value;
+                    const webRest = document.getElementById('web-restaurante-campo').value || ""; 
+                    
+                    if(!nombreRest || !telfRest || !direccionRest || !ciudadRest || !cpRest) { 
+                        window.mostrarErrorGrafico("Por favor, rellena todos los campos obligatorios de ubicación."); 
+                        return; 
+                    }
+
+                    auth.createUserWithEmailAndPassword(email, password).then((userCredential) => {
+                        return db.collection("restaurantes").doc(userCredential.user.uid).set({
+                            nombre: nombreRest,
+                            telefono: telfRest,
+                            direccion: direccionRest,
+                            ciudad: ciudadRest,
+                            cp: cpRest,
+                            paginaWeb: webRest,
+                            correo: email,
+                            rol: "restaurante"
+                        }).then(() => { window.irAlPanelInterior('restaurante', userCredential.user.uid); });
+                    }).catch((err) => { window.mostrarErrorGrafico("Error: " + err.message); });
+                }
+            } else {
+                auth.signInWithEmailAndPassword(email, password).then((userCredential) => {
+                    window.irAlPanelInterior(window.seccionGlobal, userCredential.user.uid); 
+                }).catch(() => { window.mostrarErrorGrafico("El usuario o la contraseña es incorrecta."); });
+            }
+        });
+    </script>
+</body>
+</html>
